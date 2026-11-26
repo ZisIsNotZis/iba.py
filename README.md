@@ -1,4 +1,7 @@
-# `iba.py`: Create IBA Analyzer `.dat` Files Without the IBA Library  
+# `iba.py`: Create IBA Analyzer `.dat` Files Without the IBA Library
+
+**项目状态 · 未完成（2026-11-26）**。README 双向入口已用合成两通道 JSON 往返真实 .dat，时戳、间隔和数据在容差内；尚未独立验证 IBA Analyzer 写入兼容及未支持的压缩格式。 补准确命名和输出边界，真实 Analyzer 读取至少一个自产文件并测试已知压缩拒绝。
+
 A lightweight, open-source tool to generate and parse **ibaAnalyzer-compatible `.dat` files**—no proprietary IBA software or libraries required.  
 
 
@@ -52,10 +55,10 @@ data = {
 }
 
 # Step 2: Encode to .dat file
-enc("output.dat", begin_datetime, interval, data)
+enc("input.json.dat", begin_datetime, interval, data)
 
 # Step 3 (Optional): Decode the .dat file back to verify
-decoded_dt, decoded_interval, decoded_data = dec("output.dat")
+decoded_dt, decoded_interval, decoded_data = dec("input.json.dat")
 print("Decoded Begin Time:", decoded_dt)
 print("Decoded Interval:", decoded_interval)
 print("Decoded Data:", decoded_data)
