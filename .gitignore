@@ -2,3 +2,8 @@ build
 dist
 *.egg-info
 __pycache__
+# Scratch directories from the reviews, kept locally and not part of a release.
+review-blind/
+review-blind-retained/
+review-cli/
+review-evidence/
